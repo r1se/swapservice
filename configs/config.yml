@@ -1,0 +1,29 @@
+log_file: swapservice.log
+log_level: info
+grpc_api:
+  host: 0.0.0.0
+  port: 10000
+
+pgsql_host: 0.0.0.0
+pgsql_port: 5432
+pgsql_db: ""
+mysql_login: "root"
+mysql_password: "password"
+
+redis_host: 0.0.0.0
+redis_port: 6379
+redis_db: "swapservice"
+redis_username: ""
+redis_password: ""
+
+nats_host: 0.0.0.0
+nats_port: 4222
+nats_username: ""
+nats_password: ""
+
+rest_api:
+  host: 0.0.0.0
+  port: 11000
+
+ping_frequency: 1000000 #ms
+msg_dedtm: 500

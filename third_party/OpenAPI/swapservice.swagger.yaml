@@ -1,0 +1,89 @@
+swagger: "2.0"
+info:
+  title: swapservice.proto
+  version: "1.0"
+tags:
+  - name: Swapservice
+schemes:
+  - http
+consumes:
+  - application/json
+produces:
+  - application/json
+paths:
+  /api/swaptoken:
+    get:
+      summary: Get swap token information
+      description: Get swap token information
+      operationId: Swapservice_GetSwapByToken
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/swapserviceSwapTokenResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: Token
+          in: query
+          required: false
+          type: string
+      tags:
+        - Swapservice
+definitions:
+  protobufAny:
+    type: object
+    properties:
+      '@type':
+        type: string
+    additionalProperties: {}
+  rpcStatus:
+    type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      message:
+        type: string
+      details:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/protobufAny'
+  swapserviceSideTypeEnum:
+    type: string
+    enum:
+      - UNKNOWN
+      - BUY
+      - SELL
+    default: UNKNOWN
+  swapserviceSwapTokenInfo:
+    type: object
+    properties:
+      Who:
+        type: string
+      Token:
+        type: string
+      Amount:
+        type: number
+        format: float
+      UsdValue:
+        type: number
+        format: float
+      Side:
+        $ref: '#/definitions/swapserviceSideTypeEnum'
+      Timestamp:
+        type: string
+        format: uint64
+      TxHash:
+        type: string
+      BlockNumber:
+        type: string
+        format: uint64
+  swapserviceSwapTokenResponse:
+    type: object
+    properties:
+      SwapTokenInfo:
+        $ref: '#/definitions/swapserviceSwapTokenInfo'

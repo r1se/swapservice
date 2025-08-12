@@ -1,0 +1,58 @@
+syntax="proto3";
+
+package swapservice;
+
+import "google/api/annotations.proto";
+import "google/api/protoc-gen-openapiv2/options/annotations.proto";
+
+// Defines the import path that should be used to import the generated package,
+// and the package name.
+option go_package = "swapservice/proto;swapservice";
+
+// These annotations are used when generating the OpenAPI file.
+option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
+  info: {
+    version: "1.0";
+  };
+  schemes: HTTP;
+};
+
+service Swapservice {
+
+  rpc GetSwapByToken(SwapTokenRequest) returns (SwapTokenResponse) {
+    option (google.api.http) = {
+      get: "/api/swaptoken"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Get swap token information"
+      description: "Get swap token information"
+      tags: "Swapservice"
+    };
+  }
+
+}
+
+message SwapTokenRequest{
+  string Token = 1;
+}
+
+message SwapTokenResponse{
+  SwapTokenInfo SwapTokenInfo = 1;
+}
+
+message SwapTokenInfo{
+  string Who = 1;
+  string Token = 2;
+  float Amount = 3;
+  float UsdValue = 4;
+  SideTypeEnum Side = 5;
+  uint64 Timestamp = 6;
+  string TxHash = 7;
+  uint64 BlockNumber = 8;
+}
+
+enum SideTypeEnum{
+  UNKNOWN = 0;
+  BUY = 1;
+  SELL = 2;
+}
